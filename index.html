@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가람 GARAM · AI 하천 수위예측</title>
+<meta name="description" content="전국 하천 관측 지점의 1시간 뒤 수위를 AI가 매시간 계산해 보여 줍니다. 참고용 예측입니다.">
+<meta name="theme-color" content="#13263B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2313263B%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22sans-serif%22%3E%EA%B0%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/site.css?v=32">
+</head>
+<body>
+<header class="hdr"></header>
+<main class="app">
+  <aside class="side" aria-label="지점 목록과 요약">
+    <div>
+      <div class="stripe" aria-hidden="true"><i></i><i></i></div>
+      <p class="eyebrow">AI 수위 예측</p>
+      <h1 class="h1">우리 동네 하천<br><em>1시간 뒤</em> 수위는?</h1>
+      <p class="sub">홍수통제소 관측 지점 <span class="num" id="nAll">220</span>곳의 1시간 뒤 수위를 AI가 수위·비·상류·댐 자료로 매시간 새로 계산합니다.</p>
+      <p class="trial"><b>시험 운영</b>AI 예측 모델 학습 및 개발 중으로 공식 자료로 활용할 수 없습니다. <a class="guide" href="about.html#terms">이용 안내<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+    <div class="tiles" id="tiles">
+      <div class="tile"><span class="lab">예측 중인 지점</span><span class="val num" id="tOk">—</span></div>
+      <div class="tile alt"><span class="lab">1시간 안에 5cm 이상<br>오를 것으로 예상</span><span class="val num" id="tUp">—</span></div>
+      <div class="tile alt"><span class="lab">최근 3시간 동안<br>비가 온 지점</span><span class="val num" id="tRain">—</span></div>
+      <div class="tile" id="tLvBox"><span class="lab">1시간 안에<br>기준수위 이상 예상</span><span class="val num" id="tLv">—</span></div>
+    </div>
+    <div class="keybox" id="keybox" role="status">자료를 불러오는 중입니다.</div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">지점 찾기</label>
+      <input id="q" type="search" placeholder="지점·시군 이름으로 찾기 (예: 밀양, 한강대교)" autocomplete="off">
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="목록 거르기"></div>
+    <div class="list" id="list" aria-live="polite"></div>
+  </aside>
+  <section class="mapwrap" aria-label="지도">
+    <div id="map"></div>
+    <div class="mapnote" id="mapnote" hidden></div>
+    <div class="legend" aria-label="지도 범례">
+      <h4>1시간 안에 예측되는 수위</h4>
+      <ul>
+        <li><span class="dot lv0"></span>기준수위 아래</li>
+        <li><span class="dot lv1"></span>관심 수위 이상</li>
+        <li><span class="dot lv2"></span>주의 수위 이상</li>
+        <li><span class="dot lv3"></span>경계 수위 이상</li>
+        <li><span class="dot lv4"></span>심각 수위 이상</li>
+        <li><span class="dot hollow"></span>예측 쉬는 중</li>
+        <li><span class="dot held"></span>자료 점검 중</li>
+      </ul>
+      <p><span class="uplg"></span> 남색 고리는 비가 왔거나 물이 오르는 중이면서 1시간 안에 5cm 이상 더 오를 것으로 예상되는 지점입니다.</p>
+    </div>
+    <article class="drawer" id="drawer" aria-label="지점 상세" aria-hidden="true">
+      <div class="ban" id="dBan" hidden role="alert">자료 점검 중 · 이 지점의 수위는 확인 전 자료입니다</div>
+      <div class="top">
+        <button class="close" id="close" aria-label="닫기">×</button>
+        <div class="ad" id="dAddr"></div>
+        <h2 id="dName"></h2>
+        <div class="now">
+          <div class="big num" id="dH">—<small>m</small></div>
+          <div class="meta" id="dMeta"></div>
+        </div>
+      </div>
+      <div class="body" id="dBody"></div>
+    </article>
+  </section>
+</main>
+<footer class="ftr"></footer>
+<script src="vendor/leaflet.js"></script>
+<script src="js/common.js?v=32"></script>
+<script src="js/chart.js?v=32"></script>
+<script src="js/app.js?v=32"></script>
+</body>
+</html>
