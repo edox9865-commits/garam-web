@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모델·시험 성적 | 가람 GARAM · AI 하천 수위예측</title>
+<meta name="description" content="가람 AI 수위예측 모델이 배운 자료와 학습에서 뺀 2023년으로 잰 시험 성적입니다.">
+<meta name="theme-color" content="#13263B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2313263B%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22sans-serif%22%3E%EA%B0%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css?v=32">
+</head>
+<body>
+<header class="hdr"></header>
+<section class="hero2">
+  <div class="page hero2-in">
+    <div class="txt">
+      <p class="crumb"><span></span>모델·시험 성적</p>
+      <h1>배우지 않은 해로 치른<br><em>시험 성적</em>입니다</h1>
+      <p class="sub">2023년 자료는 학습에서 빼 두었다가 채점에만 썼습니다. 좋은 숫자와 부족한 숫자를 모두 그대로 적습니다.</p>
+    </div>
+    <dl class="facts"><div><dt>시험한 해</dt><dd class="num">2023<small>년</small></dd></div><div><dt>예측 지점</dt><dd class="num">220<small>곳</small></dd></div><div><dt>배운 자료</dt><dd class="num">741<small>만 건</small></dd></div></dl>
+  </div>
+</section>
+<main class="page">
+  <section class="section">
+    <p class="eyebrow">시험 성적 · 2023년</p><h2>1시간 뒤 수위 예측</h2>
+    <div class="mtiles">
+      <div class="mt"><span class="lab">1시간 뒤 평균 오차<br>2023년 1년 전체</span><span class="val num">1.36<small>cm</small></span><span class="cmp">AI 없이 수위가 안 변한다고 가정하면 2.22cm</span></div>
+      <div class="mt"><span class="lab">주의 수위를 새로 넘은 때<br>1시간 전에 미리 본 비율</span><span class="val num">72<small>%</small></span><span class="cmp">2023년 6~10월 · 139건 중 100건</span></div>
+      <div class="mt alt"><span class="lab">관심 수위 이상에서 오르는 중일 때<br>1시간 뒤 평균 오차</span><span class="val num">7.04<small>cm</small></span><span class="cmp">수위가 안 변한다고 가정하면 12.17cm · 오차 10cm 안 78%</span></div>
+    </div>
+    <div class="keybox" style="margin-top:18px"><b>읽는 법</b> 비교 기준은 "1시간 뒤에도 수위가 지금과 같다"고 가정한 경우입니다. AI가 없어도 누구나 할 수 있는 가장 단순한 짐작이라서 AI는 이보다 덜 틀려야 쓸모가 있습니다. 평소에는 수위가 거의 안 변해 이 짐작도 잘 맞습니다. 차이는 물이 오를 때 납니다. 관심 수위를 넘은 채 오르는 동안 수위는 한 시간에 평균 8cm 움직였고 AI는 평균 7cm 틀렸습니다. 단순한 짐작(12cm)보다는 작지만 아직 큰 오차입니다. 네 번 중 한 번은 10cm 넘게 틀렸습니다. 주의 수위를 넘은 139번 가운데 100번은 1시간 전 예측이 이미 주의 수위 이상이었고 나머지 39번은 놓쳤습니다.</div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">놓친 경우</p><h2>39번은 왜 놓쳤나</h2>
+    <div class="bars">
+      <div class="br"><span class="t">주의 수위 10cm 안까지 예측했지만 못 미침</span><span class="b"><i style="width:43.58974358974359%"></i></span><span class="n num">17건</span></div>
+      <div class="br"><span class="t">빠르게 오르는 중인데 오름 폭을 작게 봄</span><span class="b"><i style="width:30.76923076923077%"></i></span><span class="n num">12건</span></div>
+      <div class="br"><span class="t">비가 먼저 오고 수위가 아직 오르기 전</span><span class="b"><i style="width:10.256410256410255%"></i></span><span class="n num">4건</span></div>
+      <div class="br"><span class="t">그 밖</span><span class="b"><i style="width:15.384615384615385%"></i></span><span class="n num">6건</span></div>
+    </div>
+    <p class="caution" style="margin-top:12px">놓친 날은 2023년 8월 10일(태풍)과 7월 14~15일에 몰려 있습니다. 비를 몰라서 놓친 경우는 4건뿐이었습니다.</p>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">모델</p><h2>지금 쓰는 모델</h2>
+    <div class="src" style="margin-top:16px">
+      <div><b>배운 자료</b><span>2016~2025년 홍수통제소 관측 자료 · 예측 지점 220곳 · 약 741만 건</span></div>
+      <div><b>계산하는 것</b><span>매시간 정각 자료로 1시간 뒤 수위</span></div>
+      <div><b>성적을 잰 방법</b><span>같은 방법으로 2023년을 빼고 배운 모델을 2023년 자료로 채점</span></div>
+    </div>
+    <p class="caution" style="margin-top:14px">위 성적은 2023년을 빼고 배운 같은 방법의 모델로 잰 것입니다. 지금 쓰는 모델은 2023년까지 모두 배웠으므로 2023년으로는 다시 채점하지 않습니다.</p>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">한계</p><h2>이 숫자가 말하지 않는 것</h2>
+    <div class="panel no" style="margin-top:16px"><ol>
+      <li>시험한 해는 2023년 한 해이고 주의 수위를 넘은 사건은 139건입니다.</li>
+      <li>해마다 비가 오는 모습이 달라 다른 해에는 성적이 달라질 수 있습니다.</li>
+      <li>2026년 자료로 하는 최종 시험은 따로 예정되어 있습니다. 결과가 나오면 여기에 더합니다.</li>
+      <li>관측 기준값이 바뀐 것으로 보이는 지점 등 35곳은 확인할 때까지 예측을 쉽니다.</li></ol></div>
+  </section>
+</main>
+<footer class="ftr"></footer>
+<script src="js/common.js?v=32"></script>
+<script>
+(async function () { try { const N = await SITE.getJSON('data/now.json'); SITE.setIssue(N.issue, N.made); } catch (e) {} })();
+</script>
+</body>
+</html>
